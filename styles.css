@@ -1,0 +1,291 @@
+/* Lets the browser animate the width of the letters smoothly */
+@property --stretch { syntax: "<percentage>"; inherits: true; initial-value: 125%; }
+
+/* COLORS
+   light-dark(a, b) means: use a in light mode, b in dark mode.
+   Change a color here and it changes everywhere on the site. */
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#ffffff, #10141b);
+  --text: light-dark(#14181f, #eceff4);
+  --muted: light-dark(#566070, #9aa4b5);
+  --line: light-dark(#d9dee6, #2a313d);
+  --blue: light-dark(#1746c7, #8fb0ff);
+  --block: #1746c7;
+}
+
+/* The light/dark button sets one of these. Without them, the site follows the device. */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+/* BASICS */
+* { box-sizing: border-box; margin: 0; }
+p { text-wrap: pretty; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 24px;
+}
+
+body {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 56px);
+  background: var(--page);
+  color: var(--text);
+  font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+a { color: var(--blue); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 20px; top: 8px; background: var(--page); padding: 8px; z-index: 1; }
+
+/* TOP BAR */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  padding: 20px 0;
+  font-size: 15px;
+}
+
+.top nav { display: flex; gap: clamp(14px, 3vw, 28px); }
+.top nav a { padding: 10px 0; color: var(--text); text-decoration: none; }
+.top nav a:hover { color: var(--blue); text-decoration: underline; }
+
+.top button, #motion-button {
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.top button:hover { color: var(--blue); }
+#motion-button { display: block; margin: 0 auto; color: var(--blue); font-size: 15px; text-decoration: underline; text-underline-offset: 0.2em; }
+#motion-button[hidden] { display: none; }
+
+/* INTRO */
+.intro { padding: clamp(40px, 5vw, 64px) 0 clamp(48px, 6vw, 72px); }
+
+/* The name is sized so it exactly fills the page at full stretch (cqi = 1% of the page column) */
+.name-area { container-type: inline-size; }
+.name-fit { width: fit-content; }
+
+h1 {
+  width: fit-content;
+  font-size: 11.52cqi;
+  text-indent: -0.05em;
+  font-weight: 700;
+  font-stretch: var(--stretch);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+/* The measuring line under the name */
+.dimension {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 44px;
+  margin-top: 10px;
+  border: solid var(--blue);
+  border-width: 0 1px;
+  color: var(--blue);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.dimension[hidden] { display: none; }
+.dimension::before { content: ""; position: absolute; inset: 50% 0 auto; border-top: 1px solid; }
+#reading { position: relative; padding: 0 12px; background: var(--page); }
+
+#handle {
+  position: absolute;
+  right: -22px;
+  width: 44px;
+  height: 44px;
+  cursor: ew-resize;
+  touch-action: none;
+}
+#handle::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  background: var(--blue);
+  transition: transform 0.15s;
+}
+#handle:hover::before, #handle:active::before { transform: scale(1.35); }
+#handle:focus-visible { outline-offset: -8px; }
+
+.intro-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px;
+  margin-top: clamp(24px, 3vw, 36px);
+}
+.intro-body > p { font-size: clamp(18px, 1.7vw, 20px); line-height: 1.45; }
+
+/* The 3D print. part.js reads its three colors from here. */
+#part {
+  display: block;
+  width: 100%;
+  height: 380px;
+  border: 0 solid var(--line);
+  background: var(--page);
+  color: var(--blue);
+  cursor: grab;
+  touch-action: pan-y;
+}
+#part:active { cursor: grabbing; }
+#part-caption { min-height: 1.55em; color: var(--blue); font-size: 15px; text-align: center; font-variant-numeric: tabular-nums; }
+
+/* SECTIONS: heading on the left, ruled rows on the right */
+.sheet {
+  position: relative;
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  border-top: 2px solid var(--text);
+  padding-bottom: clamp(48px, 6vw, 72px);
+}
+
+h2 { position: sticky; top: 0; align-self: start; padding-top: 18px; font-size: 20px; font-weight: 600; line-height: 1.35; }
+
+.row {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 34em);
+  padding: 20px 0 22px;
+}
+.row + .row { border-top: 1px solid var(--line); }
+
+h3 { font-size: 20px; font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; }
+.label, .role { color: var(--muted); }
+.role { margin-bottom: 6px; }
+.link { overflow-wrap: anywhere; }
+sub { font-size: 0.7em; line-height: 0; }
+
+/* PROJECTS: bigger names than the other sections */
+#projects .row { grid-template-columns: 190px minmax(0, 1fr); padding: 26px 0 32px; }
+#projects .row > div > p { max-width: 34em; }
+#projects h3 {
+  margin-bottom: 4px;
+  font-size: clamp(28px, 3.6vw, 40px);
+  font-stretch: 112%;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+/* Before and after bars. 30 seconds next to even two hours is under 3 pixels wide. */
+.compare { margin-top: 24px; color: var(--blue); font-weight: 600; }
+.compare p::before { content: ""; display: block; height: 14px; margin-bottom: 6px; background: currentColor; }
+#projects .compare p { max-width: none; }
+.compare .after { margin-top: 16px; }
+.compare .after::before { width: 2px; }
+
+/* CONTACT: a solid block that runs to both edges of the screen */
+.contact {
+  --text: #ffffff;
+  --muted: #ccd8fb;
+  --blue: #ffffff;
+  --line: #5575da;
+  border-top: 0;
+  padding: 40px 0 clamp(56px, 8vw, 96px);
+  background: var(--block);
+  box-shadow: 0 0 0 100vmax var(--block);
+  clip-path: inset(0 -100vmax);
+  color: var(--text);
+}
+.contact .row { display: block; }
+.contact .link a {
+  font-size: clamp(20px, 4.4vw, 50px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+/* SCROLL EFFECTS: theme.js adds "motion" to the page, motion.js adds "seen" and "reached" to items */
+.motion .sheet { border-top-color: transparent; }
+.motion .sheet:not(.contact)::before {
+  content: "";
+  position: absolute;
+  inset: -2px 0 auto;
+  height: 2px;
+  background: var(--text);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.motion .sheet.seen::before { transform: none; }
+
+.motion #experience .rows { position: relative; }
+.motion #experience .rows::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -24px;
+  width: 2px;
+  height: var(--reached, 0px);
+  background: var(--blue);
+}
+.motion #experience .rows::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: -29px;
+  width: 12px;
+  height: 12px;
+  background: var(--blue);
+  transform: translateY(var(--reached, 0px));
+}
+.motion #experience .label { transition: color 0.25s; }
+.motion #experience .reached .label { color: var(--blue); }
+
+/* The "after" sliver is done at once. The "before" bar takes its time. */
+.motion .compare p::before { transform: scaleX(0); transform-origin: left; }
+.motion .compare.seen .before::before { transform: none; transition: transform 4s linear; }
+.motion .compare.seen .after::before { transform: none; }
+
+@media (hover: hover) and (min-width: 861px) {
+  .contact .link a { transition: font-stretch 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .contact .link a:hover { font-stretch: 118%; }
+}
+
+/* Light/dark switch: theme.js wipes the new colors in from the button */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+/* TABLETS AND PHONES */
+@media (max-width: 860px) {
+  .sheet { display: block; }
+  .motion #experience .rows::before { left: -14px; }
+  .motion #experience .rows::after { left: -19px; }
+  h2 { position: static; padding-bottom: 6px; color: var(--blue); }
+  .row, #projects .row { grid-template-columns: 180px minmax(0, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .intro-body { display: block; }
+  #part { height: 270px; margin-top: 12px; }
+  .motion #experience .rows::before { left: -11px; }
+  .motion #experience .rows::after { left: -15px; width: 10px; height: 10px; }
+  .row, #projects .row { display: block; padding: 16px 0 18px; }
+  #projects .row { padding-bottom: 28px; }
+  h1 { font-size: 19.6cqi; line-height: 0.92; }
+  h1 span { display: block; width: fit-content; }
+  .contact .link a { font-size: 6vw; }
+  .label { font-size: 15px; }
+}
+
+/* MOTION: smooth scrolling, and the name stretching into place on load */
+html.motion { scroll-behavior: smooth; }
+.motion h1 { animation: stretch-out 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s backwards; }
+@keyframes stretch-out { from { --stretch: 62%; } }

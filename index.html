@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Quinn Hamilton</title>
+  <meta name="description" content="Engineering and finance student at Texas A&amp;M. Experience, projects and contact details.">
+  <link rel="canonical" href="https://quinnhamilton.net/">
+
+  <!-- What shows up when someone shares the link in a message or on LinkedIn -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Quinn Hamilton">
+  <meta property="og:description" content="Engineering and finance student at Texas A&amp;M. Experience, projects and contact details.">
+  <meta property="og:url" content="https://quinnhamilton.net/">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap">
+
+  <!-- Runs before the page draws, so a saved dark mode choice never flashes white -->
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="name.js" defer></script>
+  <script src="part.js" type="module"></script>
+  <script src="motion.js" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <nav aria-label="Page sections">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button id="theme-button" type="button" title="Switch between light and dark" hidden>Dark</button>
+  </header>
+
+  <main id="main">
+
+    <!-- INTRO -->
+    <section class="intro">
+      <div class="name-area">
+        <div class="name-fit">
+          <h1 id="name"><span>Quinn</span> <span>Hamilton</span></h1>
+          <div class="dimension" id="dimension" hidden>
+            <span id="reading" aria-hidden="true"></span>
+            <div id="handle" role="slider" tabindex="0" title="Drag me" aria-label="Stretch the name" aria-valuemin="62" aria-valuemax="125" aria-valuenow="125"></div>
+          </div>
+        </div>
+      </div>
+      <div class="intro-body">
+        <p>Engineering and finance at Texas A&amp;M.<br>Business operations at Base Power from January 2027.</p>
+        <div class="print">
+          <canvas id="part" role="img" aria-label="My initials, QH, being 3D printed layer by layer"></canvas>
+          <p id="part-caption" aria-hidden="true"></p>
+          <button id="motion-button" type="button" hidden></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="sheet" id="about">
+      <h2>About</h2>
+      <div class="rows">
+        <div class="row">
+          <p class="label">Education</p>
+          <div>
+            <h3>Texas A&amp;M University</h3>
+            <p>BS in Industrial &amp; Systems Engineering and MS in Finance, graduating May 2027.</p>
+          </div>
+        </div>
+        <div class="row">
+          <p class="label">Direction</p>
+          <div>
+            <p>Operator roles at hardware companies. Later, my own company or investing.</p>
+          </div>
+        </div>
+        <div class="row">
+          <p class="label">Skills</p>
+          <div>
+            <p>Python, SQL, Excel, VBA, SAP, SolidWorks, Simio, Claude Code</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE: newest first -->
+    <section class="sheet" id="experience">
+      <h2>Experience</h2>
+      <div class="rows">
+        <div class="row">
+          <p class="label">From January 2027</p>
+          <div>
+            <h3>Base Power</h3>
+            <p class="role">Business Operations Intern, Analytics</p>
+            <p>Home batteries and energy, in Austin.</p>
+          </div>
+        </div>
+        <div class="row">
+          <p class="label">2025 to Dec. 2026</p>
+          <div>
+            <h3>Aggie Angel Network</h3>
+            <p class="role">Venture Associate</p>
+            <p>I worked on startup diligence and founder screening calls.</p>
+          </div>
+        </div>
+        <div class="row">
+          <p class="label">Summer 2026</p>
+          <div>
+            <h3>L3Harris</h3>
+            <p class="role">Program Management Intern</p>
+            <p>I automated a weekly cost reconciliation and built a dashboard for cost trends.</p>
+          </div>
+        </div>
+        <div class="row">
+          <p class="label">Summer 2025</p>
+          <div>
+            <h3>ExxonMobil Low Carbon Solutions</h3>
+            <p class="role">Business Development Intern</p>
+            <p>I modeled cost and expansion scenarios for a CO<sub>2</sub> pipeline network to support commercial strategy.</p>
+          </div>
+        </div>
+        <div class="row">
+          <p class="label">Founded 2023</p>
+          <div>
+            <h3>KeyNest</h3>
+            <p class="role">Founder</p>
+            <p>I ran a 3D-printed products business. It is no longer active.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="sheet" id="projects">
+      <h2>Projects</h2>
+      <div class="rows">
+
+        <!-- TO ADD A PROJECT: copy from "PROJECT START" to "PROJECT END",
+             paste it directly below this note, and change the text.
+             To link the name, write: <h3><a href="https://...">Name</a></h3> -->
+
+        <!-- PROJECT START -->
+        <article class="row">
+          <p class="label">2026</p>
+          <div>
+            <h3>Cost reconciliation pipeline</h3>
+            <p class="role">Python, SQL</p>
+            <p>At L3Harris, a weekly cost reconciliation took multiple hours. I built a pipeline that does it in about 30 seconds.</p>
+            <!-- Optional drawing, only for this project. Leave it out of new ones. -->
+            <div class="compare">
+              <p class="before">Before: multiple hours</p>
+              <p class="after">After: about 30 seconds</p>
+            </div>
+          </div>
+        </article>
+        <!-- PROJECT END -->
+
+        <!-- PROJECT START -->
+        <article class="row">
+          <p class="label">Founded 2023</p>
+          <div>
+            <h3>KeyNest</h3>
+            <p class="role">3D printing, Etsy, Amazon</p>
+            <p>I designed 3D-printed products, made them myself and sold them on Etsy and Amazon.</p>
+          </div>
+        </article>
+        <!-- PROJECT END -->
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="sheet contact" id="contact">
+      <h2>Contact</h2>
+      <div class="rows">
+        <div class="row">
+          <p class="label">Email</p>
+          <p class="link"><a href="mailto:quinnhamilton04@gmail.com">quinnhamilton04@gmail.com</a></p>
+        </div>
+        <div class="row">
+          <p class="label">LinkedIn</p>
+          <p class="link"><a href="https://www.linkedin.com/in/quinnnhamilton">quinnnhamilton</a></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
