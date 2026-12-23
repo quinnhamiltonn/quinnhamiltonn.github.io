@@ -133,6 +133,10 @@ h2 { position: sticky; top: 0; align-self: start; padding-top: 18px; font-size: 
 h3 { font-size: 20px; font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; }
 .label, .role { color: var(--muted); }
 .role { margin-bottom: 6px; }
+.rows ul { padding-left: 1.1em; }
+.rows li { text-wrap: pretty; }
+.rows li + li { margin-top: 4px; }
+.rows li::marker { color: var(--blue); }
 .link { overflow-wrap: anywhere; }
 sub { font-size: 0.7em; line-height: 0; }
 
